@@ -19,12 +19,27 @@ export default defineConfig({
     defaultCommandTimeout: 6000,
     retries: { runMode: 0, openMode: 0 },
     setupNodeEvents(on) {
+      // Ventana grande para que el runner muestre más pasos en las capturas de evidencia.
+      on("before:browser:launch", (navegador, opciones) => {
+        if (navegador.family === "chromium") opciones.args.push("--window-size=1600,1300");
+        return opciones;
+      });
+
       // Cypress guarda las capturas en una subcarpeta por spec: se aplanan en docs/capturas/.
       on("after:screenshot", (detalles) => {
-        const destino = path.join("docs", "capturas", path.basename(detalles.path));
+        // Las del runner (evidencia paso a paso) van a docs/ejecucion/e2e-runner; el resto a docs/capturas.
+        const delRunner = detalles.path.split(path.sep).includes("runner");
+        const destino = delRunner
+          ? path.join("docs", "ejecucion", "e2e-runner", path.basename(detalles.path))
+          : path.join("docs", "capturas", path.basename(detalles.path));
         fs.mkdirSync(path.dirname(destino), { recursive: true });
         fs.renameSync(detalles.path, destino);
         fs.rmSync(path.dirname(detalles.path), { recursive: true, force: true });
+        try {
+          fs.rmdirSync(path.dirname(path.dirname(detalles.path))); // carpeta del spec, si quedó vacía
+        } catch {
+          /* no está vacía: se deja */
+        }
         return { path: destino };
       });
     },

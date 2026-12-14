@@ -1,4 +1,6 @@
 module.exports = {
+  // Reporter explícito: lista cada archivo (PASS/FAIL) y, con --verbose, cada prueba.
+  reporters: ["default"],
   testEnvironment: "<rootDir>/jest.env.cjs",
   // MSW/Apollo deben resolverse con sus builds de Node, no con las de navegador.
   testEnvironmentOptions: { customExportConditions: [""] },

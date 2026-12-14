@@ -27,22 +27,22 @@ El proyecto se entrega con **pruebas unitarias** (Jest + React Testing Library +
 | 2 | **Implementación y utilización de Jest**: configurado y usado eficazmente para el objetivo de cobertura. | 10 | `jest.config.cjs`, `jest.env.cjs`, `babel.config.cjs`; scripts `test` / `test:coverage` con `coverageThreshold` (el comando falla si baja). 65 pruebas. Ver [Pruebas unitarias](#pruebas-unitarias-jest--rtl--msw). |
 | 3 | **Implementación y utilización de RTL**: interacciones y flujos de datos en componentes complejos. | 10 | `renderConProviders` (`src/test/utils.jsx`); pruebas de `Home`, `Detalle`, `MiPlan`, contextos y `App` con `userEvent` (filtro, clic, Reintentar, agregar/quitar) y `findBy*` para loading → datos. |
 | 4 | **Pruebas unitarias para lograr cobertura**: 90 % y bien organizadas y documentadas. | 25 | **100 % Stmts/Funcs/Lines** (tabla [abajo](#cobertura-real-npm-run-testcoverage)). Un archivo `*.test.js(x)` por unidad, junto al código, **cada uno con un encabezado que documenta su propósito**, nombres descriptivos y pruebas independientes. |
-| 5 | **Implementación y utilización de Cypress**: configurado correctamente, con pruebas de casos comunes. | 10 | `cypress.config.js`, `cypress/support/` (`@testing-library/cypress` + comando `visitarHome`), script `npm run e2e` que levanta el servidor con MSW, corre Cypress y lo apaga. |
+| 5 | **Implementación y utilización de Cypress**: configurado correctamente, con pruebas de casos comunes. | 10 | `cypress.config.js`, `cypress/support/` (`@testing-library/cypress` + comando `visitarHome`), scripts `npm run e2e` y `npm run e2e:chrome` (levantan el servidor con MSW, corren Cypress y lo apagan). Ejecutado en Chrome: ver [Ejecución paso a paso](#ejecución-paso-a-paso-evidencia-real). |
 | 6 | **Creación de pruebas E2E**: 4 pruebas que cubren los flujos principales. | 25 | **5 specs / 8 tests** en `cypress/e2e/`: navegación · detalle con datos exactos · manejo de errores · filtro por categoría · Mi plan. Ver [Pruebas E2E](#pruebas-e2e-cypress). |
 
 ### Requisitos del enunciado
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| App con HTML, JavaScript, CSS y React para seguir planes de ejercicio | ✅ | `src/`, «Mi plan» |
-| API REST mock que lista entrenamientos (título, duración, categoría) | ✅ | `GET /api/entrenamientos` en `src/mocks/handlers.js` |
-| API GraphQL mock con ejercicios, repeticiones y calorías | ✅ | `query DetalleEntrenamiento` |
-| La interfaz lista los entrenamientos y muestra el detalle individual | ✅ | páginas `Home` y `Detalle` |
-| Jest + React Testing Library | ✅ | `jest.config.cjs`, 21 archivos de test |
-| MSW para **todas** las integraciones con el backend | ✅ | `src/test/server.js`; no se mockea `fetch` a mano |
-| Cobertura ≥ 70 % en Stmts, Funcs y Lines | ✅ | 100 % / 100 % / 100 % |
-| Cypress con ≥ 4 pruebas E2E de acciones de usuario | ✅ | 5 specs, 8 tests |
-| Repositorio `fitness-nombre-apellido-siglaCurso` y url compartida | ✅ | enlace arriba |
+| App con HTML, JavaScript, CSS y React para seguir planes de ejercicio | Sí | `src/`, «Mi plan» |
+| API REST mock que lista entrenamientos (título, duración, categoría) | Sí | `GET /api/entrenamientos` en `src/mocks/handlers.js` |
+| API GraphQL mock con ejercicios, repeticiones y calorías | Sí | `query DetalleEntrenamiento` |
+| La interfaz lista los entrenamientos y muestra el detalle individual | Sí | páginas `Home` y `Detalle` |
+| Jest + React Testing Library | Sí | `jest.config.cjs`, 21 archivos de test |
+| MSW para **todas** las integraciones con el backend | Sí | `src/test/server.js`; no se mockea `fetch` a mano |
+| Cobertura ≥ 70 % en Stmts, Funcs y Lines | Sí | 100 % / 100 % / 100 % |
+| Cypress con ≥ 4 pruebas E2E de acciones de usuario | Sí | 5 specs, 8 tests |
+| Repositorio `fitness-nombre-apellido-siglaCurso` y url compartida | Sí | enlace arriba |
 
 ---
 
@@ -92,6 +92,90 @@ Generados automáticamente con Cypress (`npm run capturas`) en tres tamaños de 
 
 ---
 
+## Ejecución paso a paso (evidencia real)
+
+Todas las imágenes de esta sección salen de ejecuciones reales de los comandos mostrados, en este mismo repositorio. La salida de terminal se fotografía con Chrome (`scripts/captura-terminal.mjs`) y las del runner de Cypress son capturas directas del runner. Se regeneran con `npm run evidencia`.
+
+### Paso 1. Entorno y dependencias
+
+`node -v` y las versiones instaladas de las herramientas de prueba.
+
+![Paso 1: entorno](docs/ejecucion/01-entorno.png)
+
+### Paso 2. Linting (`npm run lint`)
+
+ESLint termina sin errores ni advertencias.
+
+![Paso 2: lint](docs/ejecucion/02-lint.png)
+
+### Paso 3. Pruebas unitarias (`npm test`)
+
+Jest ejecuta los 21 archivos de prueba y las 65 pruebas.
+
+![Paso 3: pruebas unitarias](docs/ejecucion/03-pruebas-unitarias.png)
+
+### Paso 4. Organización y documentación de las pruebas (`npx jest --verbose`)
+
+Cada archivo de prueba corresponde a una unidad del código, y cada prueba tiene un nombre que describe el comportamiento que verifica. Es la lista de especificaciones del proyecto.
+
+![Paso 4: detalle de las pruebas](docs/ejecucion/04-pruebas-detalle.png)
+
+### Paso 5. Cobertura (`npm run test:coverage`)
+
+Tabla de cobertura por archivo (Stmts, Branch, Funcs y Lines) y el resumen de la corrida.
+
+![Paso 5: cobertura en terminal](docs/ejecucion/05-cobertura.png)
+
+Reporte HTML de cobertura que genera Jest (`coverage/index.html`):
+
+![Paso 5: reporte HTML de cobertura](docs/ejecucion/05b-cobertura-reporte-html.png)
+
+### Paso 6. Pruebas E2E en Chrome (`npm run e2e:evidencia`)
+
+Cypress levanta la app con MSW, ejecuta los 5 specs en Chrome y entrega el resumen final (8 tests, 8 passing).
+
+![Paso 6: pruebas E2E en Chrome](docs/ejecucion/06-pruebas-e2e-chrome.png)
+
+#### El runner de Cypress, prueba por prueba
+
+Cada captura muestra el runner completo: a la izquierda cada paso que ejecuta la prueba (`visit`, `findByRole`, `click`, `assert`) y a la derecha la aplicación en ese momento.
+
+**01 · Navegación**: lista → detalle → volver → página 404
+
+![Runner: navegación](docs/ejecucion/e2e-runner/01-navegacion-recorre-lista-detalle-vuelta-y-pagina-404.png)
+
+**02 · Detalle**: datos exactos de «HIIT express»
+
+![Runner: detalle con datos](docs/ejecucion/e2e-runner/02-detalle-datos-muestra-titulo-categoria-duracion-calorias-y-cada-ejercicio-con.png)
+
+**02 · Detalle**: llegada desde la lista al detalle correcto
+
+![Runner: detalle desde la lista](docs/ejecucion/e2e-runner/02-detalle-datos-desde-la-lista-llega-al-detalle-correcto-de-otra-categoria.png)
+
+**03 · Errores**: error 500 de la lista y Reintentar
+
+![Runner: error 500](docs/ejecucion/e2e-runner/03-manejo-errores-muestra-el-error-500-de-la-lista-y-reintentar-recupera-las-tar.png)
+
+**03 · Errores**: id inexistente (error de GraphQL)
+
+![Runner: error GraphQL](docs/ejecucion/e2e-runner/03-manejo-errores-un-id-inexistente-muestra-el-error-de-graphql-y-permite-volver.png)
+
+**04 · Filtro**: filtrar por Cardio y volver a «Todas»
+
+![Runner: filtro](docs/ejecucion/e2e-runner/04-filtro-categoria-filtra-cardio-marca-el-chip-activo-y-vuelve-a-todas.png)
+
+**04 · Filtro**: detalle desde una tarjeta filtrada
+
+![Runner: detalle filtrado](docs/ejecucion/e2e-runner/04-filtro-categoria-abre-el-detalle-desde-una-tarjeta-filtrada.png)
+
+**05 · Mi plan**: agregar dos entrenamientos y quitar uno
+
+![Runner: Mi plan](docs/ejecucion/e2e-runner/05-mi-plan-agrega-dos-entrenamientos-ve-el-total-y-quita-uno.png)
+
+### Paso 7. Build de producción (`npm run build`)
+
+![Paso 7: build](docs/ejecucion/07-build.png)
+
 ## Stack
 
 | Pieza | Uso |
@@ -133,8 +217,11 @@ cypress/
 ├─ e2e/                    # 01-navegacion · 02-detalle-datos · 03-manejo-errores · 04-filtro-categoria · 05-mi-plan
 ├─ capturas/               # spec que genera los pantallazos de docs/capturas
 └─ support/                # e2e.js (testing-library) · commands.js (visitarHome)
-docs/capturas/             # pantallazos de este README
+docs/capturas/             # pantallazos de la app
+docs/ejecucion/            # evidencia de ejecución: terminal, cobertura y runner de Cypress
 scripts/e2e.mjs            # levanta Vite, espera, corre Cypress y apaga el servidor
+scripts/evidencia.mjs      # orquesta la evidencia de ejecución (docs/ejecucion)
+scripts/captura-terminal.mjs · scripts/chrome.mjs   # ejecuta un comando y fotografía su salida con Chrome
 jest.config.cjs · jest.env.cjs · babel.config.cjs · cypress.config.js · eslint.config.js
 ```
 
@@ -177,9 +264,13 @@ npm test                # Jest (una pasada)
 npm run test:watch      # Jest en watch
 npm run test:coverage   # Jest + cobertura (falla si baja de los umbrales)
 npm run e2e             # levanta el servidor, corre los specs de Cypress y lo apaga
+npm run e2e:chrome      # igual, pero en Chrome (requiere Chrome instalado)
 npm run e2e:open        # igual, con la interfaz de Cypress
-npm run capturas        # regenera los pantallazos de docs/capturas
+npm run capturas        # regenera los pantallazos de la app (docs/capturas)
+npm run evidencia       # regenera la evidencia de ejecución (docs/ejecucion); requiere Chrome
 ```
+
+Si Cypress no encuentra Chrome en el sistema, define `CHROME_PATH` con la ruta del ejecutable (por ejemplo `CHROME_PATH=/ruta/a/chrome npm run e2e:chrome`).
 
 `public/mockServiceWorker.js` está versionado a propósito (lo necesita MSW en el navegador).
 
@@ -245,22 +336,22 @@ Excluidos de la cobertura: `main.jsx` (arranque), `mocks/browser.js` (Service Wo
 
 ## Pruebas E2E (Cypress)
 
-`npm run e2e` ejecuta los specs contra el servidor de desarrollo con MSW activo:
+`npm run e2e:chrome` ejecuta los specs en **Chrome** (Custom Chrome for Testing 159 (headless)) contra el servidor de desarrollo con MSW activo. Salida real de la corrida:
 
 ```text
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
   │ ✔  01-navegacion.cy.js                      00:03        1        1        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  02-detalle-datos.cy.js                   00:04        2        2        -        -        - │
+  │ ✔  02-detalle-datos.cy.js                   00:05        2        2        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  03-manejo-errores.cy.js                  00:03        2        2        -        -        - │
+  │ ✔  03-manejo-errores.cy.js                  00:06        2        2        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  04-filtro-categoria.cy.js                00:04        2        2        -        -        - │
+  │ ✔  04-filtro-categoria.cy.js                00:07        2        2        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  05-mi-plan.cy.js                         00:03        1        1        -        -        - │
+  │ ✔  05-mi-plan.cy.js                         00:05        1        1        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:19        8        8        -        -        -  
+    ✔  All specs passed!                        00:28        8        8        -        -        -  
 ```
 
 | Spec | Tests | Qué valida |
@@ -288,3 +379,6 @@ Configuración (`cypress.config.js`): `baseUrl` `http://127.0.0.1:5174`, `defaul
 7. **ESLint ↔ plugins:** `eslint-plugin-cypress` exige ESLint ≥ 10 y el resto del ecosistema usa 9; se fijó ESLint 9 y los globals de Cypress se declaran a mano.
 8. **Regla `react-hooks/set-state-in-effect`:** `useEntrenamientos` deriva `loading` en vez de llamar a `setState` de forma síncrona dentro del efecto.
 9. **Emojis sin fuente:** los pantallazos mostraban cuadrados vacíos donde no hay fuente de emoji; se reemplazaron por íconos SVG propios que se ven igual en cualquier sistema.
+10. **Reporter de Jest según el entorno:** en algunos entornos Jest elige por su cuenta un reporter que omite las líneas `PASS` y el árbol de pruebas; `jest.config.cjs` fija `reporters: ["default"]` para que la salida sea la misma en cualquier máquina.
+11. **Cypress 16 eliminó `Cypress.env()`:** los valores no sensibles se leen con `Cypress.expose()` y se pasan con `--expose`.
+12. **Cypress vacía la carpeta de capturas en cada `cypress run`:** `trashAssetsBeforeRuns: false` evita que borre `docs/capturas` y `docs/ejecucion`.

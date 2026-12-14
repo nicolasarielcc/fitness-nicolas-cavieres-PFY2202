@@ -38,7 +38,7 @@ export default [
     // Pruebas E2E (Cypress): sus globals se declaran a mano
     files: ["cypress/**/*.js", "cypress.config.js"],
     languageOptions: {
-      globals: { ...globals.browser, ...globals.node, cy: "readonly", Cypress: "readonly", describe: "readonly", it: "readonly", beforeEach: "readonly", expect: "readonly" },
+      globals: { ...globals.browser, ...globals.node, cy: "readonly", Cypress: "readonly", describe: "readonly", it: "readonly", beforeEach: "readonly", afterEach: "readonly", expect: "readonly" },
     },
   },
   {
