@@ -5,6 +5,8 @@ import path from "node:path";
 export default defineConfig({
   // Carpeta de las capturas de evidencia (npm run capturas).
   screenshotsFolder: "docs/capturas",
+  // Sin esto, cada `cypress run` borra docs/capturas antes de empezar.
+  trashAssetsBeforeRuns: false,
   e2e: {
     // Host IPv4 explícito: coincide con `npm run dev:e2e` (vite --host 127.0.0.1).
     baseUrl: "http://127.0.0.1:5174",
