@@ -1,3 +1,4 @@
+// Unitaria: enlaces principales y contador de «Mi plan» leído desde localStorage.
 import { screen } from "@testing-library/react";
 import { renderConProviders } from "../test/utils";
 import Navbar from "./Navbar";

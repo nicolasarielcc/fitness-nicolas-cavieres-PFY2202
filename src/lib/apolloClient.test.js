@@ -1,3 +1,4 @@
+// Cliente Apollo: consulta el detalle contra el mock GraphQL y crea una caché por cliente.
 import { crearClienteApollo } from "./apolloClient";
 import { DETALLE_ENTRENAMIENTO } from "../graphql/queries";
 

@@ -1,3 +1,4 @@
+// Unitaria: el layout envuelve la página con navbar, contenido (main) y pie.
 import { screen } from "@testing-library/react";
 import { Routes, Route } from "react-router-dom";
 import { renderConProviders } from "../test/utils";

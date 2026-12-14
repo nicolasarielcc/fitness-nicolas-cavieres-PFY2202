@@ -1,3 +1,4 @@
+// Datos mock: consistencia lista ↔ detalle y búsqueda por id.
 import { entrenamientos, detalles, buscarEntrenamiento, CATEGORIAS } from "./catalogo";
 
 describe("catálogo mock", () => {

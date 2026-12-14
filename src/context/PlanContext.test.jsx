@@ -1,3 +1,4 @@
+// Contexto «Mi plan»: agregar sin duplicar, quitar, persistir en localStorage y tolerar datos corruptos.
 import { render, screen, renderHook, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PlanProvider, usePlan } from "./PlanContext";

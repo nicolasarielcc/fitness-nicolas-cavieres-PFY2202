@@ -1,3 +1,4 @@
+// Unitaria: la etiqueta de categoría muestra el texto y su clase CSS (sin tildes).
 import { render, screen } from "@testing-library/react";
 import CategoriaBadge from "./CategoriaBadge";
 

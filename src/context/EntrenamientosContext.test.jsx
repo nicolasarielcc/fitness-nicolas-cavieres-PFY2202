@@ -1,3 +1,4 @@
+// Contexto REST compartido: carga, error con ?fail=500, reintentar y uso fuera del provider.
 import { screen, renderHook } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderConRouter } from "../test/utils";

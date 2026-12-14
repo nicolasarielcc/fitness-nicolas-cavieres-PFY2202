@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import IconoCategoria from "./IconoCategoria";
 import { usePlan } from "../context/PlanContext";
 
 export default function Navbar() {
@@ -6,7 +7,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <Link to="/" className="navbar__brand">
-        <span aria-hidden="true">💪</span> FitTrack
+        <IconoCategoria categoria="HIIT" tamano={22} /> FitTrack
       </Link>
       <nav aria-label="Principal" className="navbar__links">
         <NavLink to="/" end>Entrenamientos</NavLink>

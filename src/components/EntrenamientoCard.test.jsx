@@ -1,3 +1,4 @@
+// Unitaria: la tarjeta muestra título, duración y categoría, y enlaza a su detalle.
 import { screen } from "@testing-library/react";
 import { renderConRouter } from "../test/utils";
 import EntrenamientoCard from "./EntrenamientoCard";

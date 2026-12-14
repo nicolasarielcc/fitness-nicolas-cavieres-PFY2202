@@ -1,3 +1,4 @@
+// Capa de acceso REST: JSON correcto, ApiError por status 500 y por caída de red, y urlAbsoluta.
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
 import { pedirJson, ApiError } from "./api";

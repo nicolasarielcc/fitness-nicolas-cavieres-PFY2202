@@ -1,3 +1,4 @@
+// Página de detalle (GraphQL con Apollo): datos, Mi plan, error 200 con errors, volver y reintentar.
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { graphql, HttpResponse } from "msw";

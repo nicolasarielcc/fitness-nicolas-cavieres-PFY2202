@@ -1,3 +1,4 @@
+// Integración de la app: rutas (lista, detalle, Mi plan, 404), navegación lista → detalle → lista y montaje de App con Apollo + HashRouter. Backend: MSW.
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";

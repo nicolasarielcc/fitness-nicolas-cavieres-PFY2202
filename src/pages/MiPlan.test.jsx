@@ -1,3 +1,4 @@
+// Página Mi plan: plan vacío, listado con total de minutos, quitar y error con reintento.
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderConProviders } from "../test/utils";

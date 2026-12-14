@@ -1,3 +1,4 @@
+// Hook de datos REST: loading → datos, error, refetch y descarte al desmontar. Backend: MSW.
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";

@@ -1,3 +1,4 @@
+// Unitaria: estado de carga con role=status y mensaje por defecto.
 import { render, screen } from "@testing-library/react";
 import Loading from "./Loading";
 

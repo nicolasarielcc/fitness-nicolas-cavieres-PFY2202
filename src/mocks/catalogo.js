@@ -5,12 +5,12 @@
 export const CATEGORIAS = ["Cardio", "Fuerza", "Flexibilidad", "HIIT"];
 
 export const entrenamientos = [
-  { id: "cardio-intenso", titulo: "Cardio intenso en casa", duracionMinutos: 25, categoria: "Cardio", emoji: "🏃" },
-  { id: "ciclismo-virtual", titulo: "Ciclismo virtual", duracionMinutos: 45, categoria: "Cardio", emoji: "🚴" },
-  { id: "pecho-espalda", titulo: "Pecho y espalda con mancuernas", duracionMinutos: 40, categoria: "Fuerza", emoji: "🏋️" },
-  { id: "pierna-gluteo", titulo: "Pierna y glúteo", duracionMinutos: 35, categoria: "Fuerza", emoji: "🦵" },
-  { id: "yoga-matinal", titulo: "Yoga matinal", duracionMinutos: 30, categoria: "Flexibilidad", emoji: "🧘" },
-  { id: "hiit-express", titulo: "HIIT express", duracionMinutos: 15, categoria: "HIIT", emoji: "⚡" },
+  { id: "cardio-intenso", titulo: "Cardio intenso en casa", duracionMinutos: 25, categoria: "Cardio" },
+  { id: "ciclismo-virtual", titulo: "Ciclismo virtual", duracionMinutos: 45, categoria: "Cardio" },
+  { id: "pecho-espalda", titulo: "Pecho y espalda con mancuernas", duracionMinutos: 40, categoria: "Fuerza" },
+  { id: "pierna-gluteo", titulo: "Pierna y glúteo", duracionMinutos: 35, categoria: "Fuerza" },
+  { id: "yoga-matinal", titulo: "Yoga matinal", duracionMinutos: 30, categoria: "Flexibilidad" },
+  { id: "hiit-express", titulo: "HIIT express", duracionMinutos: 15, categoria: "HIIT" },
 ];
 
 // Detalle que entrega la API GraphQL: ejercicios, series, repeticiones y calorías.

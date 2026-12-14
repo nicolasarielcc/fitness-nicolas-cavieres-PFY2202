@@ -1,3 +1,4 @@
+// Unitaria: un ejercicio muestra su nombre y la dosis series × repeticiones (con texto accesible).
 import { render, screen } from "@testing-library/react";
 import EjercicioItem from "./EjercicioItem";
 

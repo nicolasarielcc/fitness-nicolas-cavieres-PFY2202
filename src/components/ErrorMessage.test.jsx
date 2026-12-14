@@ -1,3 +1,4 @@
+// Unitaria: mensaje de error con role=alert y botón Reintentar opcional.
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ErrorMessage from "./ErrorMessage";

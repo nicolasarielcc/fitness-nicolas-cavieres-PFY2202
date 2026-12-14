@@ -1,3 +1,4 @@
+// Página 404: mensaje y enlace de regreso al inicio.
 import { screen } from "@testing-library/react";
 import { renderConRouter } from "../test/utils";
 import NotFound from "./NotFound";

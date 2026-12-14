@@ -1,3 +1,4 @@
+// Handlers de MSW con la latencia real del navegador (REST y GraphQL).
 import { server } from "../test/server";
 import { handlers } from "./handlers";
 import { entrenamientos } from "./catalogo";

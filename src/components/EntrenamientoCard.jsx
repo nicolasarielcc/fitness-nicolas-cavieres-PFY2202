@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
 import CategoriaBadge from "./CategoriaBadge";
+import IconoCategoria from "./IconoCategoria";
+import { claseCategoria } from "./CategoriaBadge";
 
 export default function EntrenamientoCard({ entrenamiento }) {
-  const { id, titulo, duracionMinutos, categoria, emoji } = entrenamiento;
+  const { id, titulo, duracionMinutos, categoria } = entrenamiento;
   return (
     <article className="card" data-testid="entrenamiento-card">
-      <span className="card__emoji" aria-hidden="true">{emoji}</span>
+      <span className={`card__icono icono--${claseCategoria(categoria)}`}>
+        <IconoCategoria categoria={categoria} />
+      </span>
       <CategoriaBadge categoria={categoria} />
       <h3 className="card__titulo">{titulo}</h3>
       <p className="card__duracion">

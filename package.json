@@ -15,7 +15,8 @@
     "dev:e2e": "vite --host 127.0.0.1 --port 5174 --strictPort",
     "cypress:run": "cypress run",
     "e2e": "node scripts/e2e.mjs",
-    "e2e:open": "node scripts/e2e.mjs --open"
+    "e2e:open": "node scripts/e2e.mjs --open",
+    "capturas": "node scripts/e2e.mjs --capturas"
   },
   "dependencies": {
     "@apollo/client": "^4.3.11",

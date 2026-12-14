@@ -1,24 +1,59 @@
-# FitTrack — Seguimiento de entrenamientos (PFY2202 · Semana 8)
+# FitTrack — Seguimiento de entrenamientos
 
-Aplicación de seguimiento de entrenamientos para la sumativa **"Desarrollando componentes frontend con calidad en el código"** de *Desarrollo Frontend II*. Lista entrenamientos con una **API REST mock** y muestra el detalle (ejercicios, series, repeticiones, calorías) con una **API GraphQL mock**. Ambas las simula **MSW**, así que no hay backend real.
+**Desarrollo Frontend II (PFY2202) · Semana 8 · Actividad sumativa «Desarrollando componentes frontend con calidad en el código»**
 
-Además, el proyecto incluye **pruebas unitarias** (Jest + React Testing Library + MSW), **pruebas E2E** (Cypress) y **linting** (ESLint).
+Aplicación de seguimiento de entrenamientos hecha con **React, HTML, CSS y JavaScript**. Lista los entrenamientos con una **API REST mock** y muestra el detalle de cada uno (ejercicios, series, repeticiones y calorías) con una **API GraphQL mock**. Ambas las simula **MSW**, por lo que no hay backend real. El usuario también puede registrar entrenamientos en **«Mi plan»** y seguir su total de minutos.
 
-- Repositorio: `fitness-nicolas-cavieres-PFY2202`
-- Base reutilizada: proyecto de la S2 (`viajes`) — MSW REST + GraphQL, Apollo Client y React Router.
+El proyecto se entrega con **pruebas unitarias** (Jest + React Testing Library + MSW), **pruebas E2E** (Cypress) y **linting** (ESLint).
+
+- Repositorio: <https://github.com/nicolasarielcc/fitness-nicolas-cavieres-PFY2202> (formato exigido `fitness-nombre-apellido-siglaCurso`)
+- Base reutilizada: proyecto de la S2 (`viajes`): MSW REST + GraphQL, Apollo Client y React Router.
+
+## Resumen de resultados
+
+| Verificación | Comando | Resultado real |
+|---|---|---|
+| Pruebas unitarias | `npm test` | **21 archivos · 65 pruebas · 65 passing** |
+| Cobertura | `npm run test:coverage` | **Stmts 100 % · Funcs 100 % · Lines 100 % · Branch 97,46 %** (exigido: ≥ 70 %; pauta 100 %: 90 %) |
+| Pruebas E2E | `npm run e2e` | **5 specs · 8 tests · 8 passing** (exigido: ≥ 4) |
+| Linting | `npm run lint` | sin errores ni advertencias |
+| Build | `npm run build` | build de producción OK |
+
+## Cumplimiento de la pauta de evaluación (100 puntos)
+
+| N° | Criterio (nivel «Completamente Logrado») | Pts | Cómo se cumple y dónde verificarlo |
+|---|---|---|---|
+| 1 | **Construcción y funcionamiento del frontend**: cubre todos los requerimientos y funciona sin problemas. | 20 | Lista REST con título, duración y categoría; detalle GraphQL con ejercicios, repeticiones y calorías; navegación lista ↔ detalle; «Mi plan». Cero errores en Jest y Cypress. Ver [Funcionalidades](#funcionalidades) y [Pantallazos](#pantallazos). |
+| 2 | **Implementación y utilización de Jest**: configurado y usado eficazmente para el objetivo de cobertura. | 10 | `jest.config.cjs`, `jest.env.cjs`, `babel.config.cjs`; scripts `test` / `test:coverage` con `coverageThreshold` (el comando falla si baja). 65 pruebas. Ver [Pruebas unitarias](#pruebas-unitarias-jest--rtl--msw). |
+| 3 | **Implementación y utilización de RTL**: interacciones y flujos de datos en componentes complejos. | 10 | `renderConProviders` (`src/test/utils.jsx`); pruebas de `Home`, `Detalle`, `MiPlan`, contextos y `App` con `userEvent` (filtro, clic, Reintentar, agregar/quitar) y `findBy*` para loading → datos. |
+| 4 | **Pruebas unitarias para lograr cobertura**: 90 % y bien organizadas y documentadas. | 25 | **100 % Stmts/Funcs/Lines** (tabla [abajo](#cobertura-real-npm-run-testcoverage)). Un archivo `*.test.js(x)` por unidad, junto al código, **cada uno con un encabezado que documenta su propósito**, nombres descriptivos y pruebas independientes. |
+| 5 | **Implementación y utilización de Cypress**: configurado correctamente, con pruebas de casos comunes. | 10 | `cypress.config.js`, `cypress/support/` (`@testing-library/cypress` + comando `visitarHome`), script `npm run e2e` que levanta el servidor con MSW, corre Cypress y lo apaga. |
+| 6 | **Creación de pruebas E2E**: 4 pruebas que cubren los flujos principales. | 25 | **5 specs / 8 tests** en `cypress/e2e/`: navegación · detalle con datos exactos · manejo de errores · filtro por categoría · Mi plan. Ver [Pruebas E2E](#pruebas-e2e-cypress). |
+
+### Requisitos del enunciado
+
+| Requisito | Estado | Evidencia |
+|---|---|---|
+| App con HTML, JavaScript, CSS y React para seguir planes de ejercicio | ✅ | `src/`, «Mi plan» |
+| API REST mock que lista entrenamientos (título, duración, categoría) | ✅ | `GET /api/entrenamientos` en `src/mocks/handlers.js` |
+| API GraphQL mock con ejercicios, repeticiones y calorías | ✅ | `query DetalleEntrenamiento` |
+| La interfaz lista los entrenamientos y muestra el detalle individual | ✅ | páginas `Home` y `Detalle` |
+| Jest + React Testing Library | ✅ | `jest.config.cjs`, 21 archivos de test |
+| MSW para **todas** las integraciones con el backend | ✅ | `src/test/server.js`; no se mockea `fetch` a mano |
+| Cobertura ≥ 70 % en Stmts, Funcs y Lines | ✅ | 100 % / 100 % / 100 % |
+| Cypress con ≥ 4 pruebas E2E de acciones de usuario | ✅ | 5 specs, 8 tests |
+| Repositorio `fitness-nombre-apellido-siglaCurso` y url compartida | ✅ | enlace arriba |
 
 ---
 
 ## Funcionalidades
 
-1. **Lista de entrenamientos (REST)**: 6 rutinas con título, duración, categoría (Cardio, Fuerza, Flexibilidad, HIIT) — `GET /api/entrenamientos`.
-2. **Detalle (GraphQL)**: título, categoría, duración, calorías y ejercicios con su dosis (series × repeticiones) — `query DetalleEntrenamiento`.
+1. **Lista de entrenamientos (REST)**: 6 rutinas con título, duración y categoría (Cardio, Fuerza, Flexibilidad, HIIT).
+2. **Detalle (GraphQL)**: título, categoría, duración, calorías y ejercicios con su dosis (series × repeticiones).
 3. **Filtro por categoría** en la lista.
-4. **Mi plan**: el usuario registra entrenamientos desde el detalle, ve el total de minutos y los quita; se guarda en `localStorage`.
-5. **Estados de UI**: carga (`role="status"`), error (`role="alert"`) con botón **Reintentar**, y página **404** con enlace al inicio.
-6. Diseño **responsive** (grilla fluida, navbar que se adapta, métricas en una columna en móvil).
-
-### Rutas
+4. **Mi plan**: el usuario registra entrenamientos desde el detalle, ve el total de minutos y los quita. Se guarda en `localStorage`.
+5. **Estados de UI**: carga (`role="status"`), error (`role="alert"`) con botón **Reintentar** y página **404** con enlace al inicio.
+6. **Diseño responsive** (escritorio, tablet y móvil) con íconos SVG propios por categoría.
 
 | Ruta | Página | Datos |
 |---|---|---|
@@ -27,7 +62,33 @@ Además, el proyecto incluye **pruebas unitarias** (Jest + React Testing Library
 | `/mi-plan` | `MiPlan` | REST (lista) + `localStorage` |
 | `*` | `NotFound` | — |
 
-Se usa `HashRouter` (las rutas van tras `#`), igual que en S2.
+Se usa `HashRouter` (las rutas van tras `#`).
+
+## Pantallazos
+
+Generados automáticamente con Cypress (`npm run capturas`) en tres tamaños de pantalla.
+
+### Lista de entrenamientos (REST)
+
+| Escritorio (1280 px) | Tablet (768 px) | Móvil (390 px) |
+|---|---|---|
+| ![Lista en escritorio](docs/capturas/01-lista-desktop.png) | ![Lista en tablet](docs/capturas/01-lista-tablet.png) | ![Lista en móvil](docs/capturas/01-lista-movil.png) |
+
+### Detalle de un entrenamiento (GraphQL)
+
+| Escritorio (1280 px) | Tablet (768 px) | Móvil (390 px) |
+|---|---|---|
+| ![Detalle en escritorio](docs/capturas/02-detalle-desktop.png) | ![Detalle en tablet](docs/capturas/02-detalle-tablet.png) | ![Detalle en móvil](docs/capturas/02-detalle-movil.png) |
+
+### Filtro, Mi plan y estados de error (escritorio)
+
+| Filtro «Cardio» | Mi plan |
+|---|---|
+| ![Filtro por categoría](docs/capturas/03-filtro-cardio-desktop.png) | ![Mi plan](docs/capturas/08-mi-plan-desktop.png) |
+
+| Error 500 en la lista (REST) | Error de GraphQL (id inexistente) | Página 404 |
+|---|---|---|
+| ![Error 500](docs/capturas/05-error-500-desktop.png) | ![Error GraphQL](docs/capturas/06-error-graphql-desktop.png) | ![404](docs/capturas/07-404-desktop.png) |
 
 ---
 
@@ -43,8 +104,6 @@ Se usa `HashRouter` (las rutas van tras `#`), igual que en S2.
 | React Testing Library + user-event | Pruebas de comportamiento de usuario |
 | Cypress 16 + @testing-library/cypress | Pruebas E2E |
 | ESLint 9 | Linting (React, hooks, Jest) |
-
----
 
 ## Estructura
 
@@ -64,44 +123,35 @@ src/
 │  ├─ EntrenamientosContext.jsx # una sola consulta REST compartida
 │  └─ PlanContext.jsx           # "Mi plan" + localStorage
 ├─ pages/                  # Home, Detalle, MiPlan, NotFound
-├─ components/             # Layout, Navbar, EntrenamientoCard, EjercicioItem,
-│                          # FiltroCategorias, CategoriaBadge, Loading, ErrorMessage
+├─ components/             # Layout, Navbar, EntrenamientoCard, EjercicioItem, FiltroCategorias,
+│                          # CategoriaBadge, IconoCategoria, Loading, ErrorMessage
 ├─ test/                   # setup.js, server.js (MSW Node), utils.jsx, estiloMock.js
 ├─ App.jsx                 # ApolloProvider + HashRouter
 ├─ AppRoutes.jsx           # providers + rutas (se prueba con MemoryRouter)
 └─ main.jsx                # arranca MSW antes de montar React
 cypress/
 ├─ e2e/                    # 01-navegacion · 02-detalle-datos · 03-manejo-errores · 04-filtro-categoria · 05-mi-plan
+├─ capturas/               # spec que genera los pantallazos de docs/capturas
 └─ support/                # e2e.js (testing-library) · commands.js (visitarHome)
+docs/capturas/             # pantallazos de este README
 scripts/e2e.mjs            # levanta Vite, espera, corre Cypress y apaga el servidor
 jest.config.cjs · jest.env.cjs · babel.config.cjs · cypress.config.js · eslint.config.js
 ```
 
-### Una sola fuente por responsabilidad
-
-| Responsabilidad | Único lugar |
-|---|---|
-| Datos de entrenamientos y detalles | `mocks/catalogo.js` |
-| Latencia y contrato de los mocks | `mocks/handlers.js` (`crearHandlers`) |
-| URLs absolutas / base | `lib/entorno.js` |
-| Cómo falla una petición | `lib/api.js` (`ApiError`) |
-| Lista REST compartida | `context/EntrenamientosContext.jsx` |
-| Plan del usuario | `context/PlanContext.jsx` |
-
----
+**Una sola fuente por responsabilidad:** datos en `mocks/catalogo.js`; latencia y contrato de los mocks en `mocks/handlers.js`; URLs en `lib/entorno.js`; errores de red en `lib/api.js`; lista REST compartida en `EntrenamientosContext`; plan del usuario en `PlanContext`.
 
 ## Contrato de los mocks
 
-**REST — lista** (`delay` 700 ms en navegador, 0 ms en Jest)
+**REST: lista** (`delay` 700 ms en el navegador, 0 ms en Jest)
 
 ```http
 GET /api/entrenamientos
-200 → [{ "id": "hiit-express", "titulo": "HIIT express", "duracionMinutos": 15, "categoria": "HIIT", "emoji": "⚡" }, ...]
+200 → [{ "id": "hiit-express", "titulo": "HIIT express", "duracionMinutos": 15, "categoria": "HIIT" }, ...]
 GET /api/entrenamientos?fail=500
 500 → { "error": "Error del servidor" }
 ```
 
-**GraphQL — detalle**
+**GraphQL: detalle**
 
 ```graphql
 query DetalleEntrenamiento($id: ID!) {
@@ -112,11 +162,9 @@ query DetalleEntrenamiento($id: ID!) {
 }
 ```
 
-Un id inexistente responde **HTTP 200 con `errors`** (convención GraphQL); la UI lo muestra en el `role="alert"`.
+Un id inexistente responde **HTTP 200 con `errors`** (convención GraphQL) y la UI lo muestra en el `role="alert"`.
 
-**Interruptor de error**: `/#/?fail=500` hace que el mock REST responda 500. **Reintentar** limpia el parámetro y vuelve a consultar. Es el mismo mecanismo en Jest y Cypress, por eso **ningún E2E usa `cy.intercept`**.
-
----
+**Interruptor de error:** `/#/?fail=500` hace que el mock REST responda 500. **Reintentar** limpia el parámetro y vuelve a consultar. Es el mismo mecanismo en Jest y en Cypress, por eso **ningún E2E usa `cy.intercept`**.
 
 ## Cómo ejecutarlo
 
@@ -130,6 +178,7 @@ npm run test:watch      # Jest en watch
 npm run test:coverage   # Jest + cobertura (falla si baja de los umbrales)
 npm run e2e             # levanta el servidor, corre los specs de Cypress y lo apaga
 npm run e2e:open        # igual, con la interfaz de Cypress
+npm run capturas        # regenera los pantallazos de docs/capturas
 ```
 
 `public/mockServiceWorker.js` está versionado a propósito (lo necesita MSW en el navegador).
@@ -138,14 +187,12 @@ npm run e2e:open        # igual, con la interfaz de Cypress
 
 ## Pruebas unitarias (Jest + RTL + MSW)
 
-**20 archivos de test · 60 pruebas · 60 passing.**
-
 - **Jest** con entorno `jsdom` propio (`jest.env.cjs`), que expone `fetch`, `Response`, `AbortController`, etc. de Node, y Babel (`preset-env` + `preset-react`) para JSX/ESM.
-- **MSW en Node** (`src/test/server.js`): los **mismos handlers** que usa el navegador, sin latencia. Toda integración con el backend (REST y GraphQL) está mockeada con MSW; no se mockea `fetch` a mano.
+- **MSW en Node** (`src/test/server.js`): los **mismos handlers** que usa el navegador, sin latencia. Toda integración con el backend (REST y GraphQL) está mockeada con MSW.
 - **`renderConProviders`** (`src/test/utils.jsx`): Router en memoria + Apollo **nuevo por test** (sin caché heredada) + contextos.
 - Consultas por **rol y texto accesible** (`findByRole`, `getByText`), interacciones con `userEvent` y transiciones *loading → datos* con `findBy*`.
-- Casos de **éxito y de error**: 500 en REST, caída de red, `errors` de GraphQL, respuesta sin datos, `localStorage` corrupto, desmontaje antes de recibir respuesta.
-- Pruebas independientes: `afterEach` limpia DOM, handlers y `localStorage`.
+- Casos de **éxito y de error**: 500 en REST, caída de red, `errors` de GraphQL, respuesta sin datos, `localStorage` corrupto, desmontaje antes de recibir la respuesta.
+- **Organización y documentación:** cada archivo `*.test.js(x)` vive junto a la unidad que prueba, empieza con un comentario que explica su propósito, y cada prueba tiene un nombre que describe el comportamiento. Son independientes: `afterEach` limpia DOM, handlers y `localStorage`.
 
 ### Cobertura real (`npm run test:coverage`)
 
@@ -155,7 +202,7 @@ El enunciado exige **≥ 70 %** en Stmts, Funcs y Lines; la pauta da el puntaje 
 ----------------------------|---------|----------|---------|---------|-------------------
 File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ----------------------------|---------|----------|---------|---------|-------------------
-All files                   |     100 |    97.36 |     100 |     100 |                   
+All files                   |     100 |    97.46 |     100 |     100 |                   
  src                        |     100 |      100 |     100 |     100 |                   
   App.jsx                   |     100 |      100 |     100 |     100 |                   
   AppRoutes.jsx             |     100 |      100 |     100 |     100 |                   
@@ -165,6 +212,7 @@ All files                   |     100 |    97.36 |     100 |     100 |
   EntrenamientoCard.jsx     |     100 |      100 |     100 |     100 |                   
   ErrorMessage.jsx          |     100 |      100 |     100 |     100 |                   
   FiltroCategorias.jsx      |     100 |      100 |     100 |     100 |                   
+  IconoCategoria.jsx        |     100 |      100 |     100 |     100 |                   
   Layout.jsx                |     100 |      100 |     100 |     100 |                   
   Loading.jsx               |     100 |      100 |     100 |     100 |                   
   Navbar.jsx                |     100 |      100 |     100 |     100 |                   
@@ -188,15 +236,32 @@ All files                   |     100 |    97.36 |     100 |     100 |
   MiPlan.jsx                |     100 |      100 |     100 |     100 |                   
   NotFound.jsx              |     100 |      100 |     100 |     100 |                   
 ----------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 21 passed, 21 total
+Tests:       65 passed, 65 total
 ```
 
 Excluidos de la cobertura: `main.jsx` (arranque), `mocks/browser.js` (Service Worker), `src/test/**` y los archivos de test. La única rama sin cubrir es el valor por defecto `= {}` del parámetro de `crearHandlers`.
 
----
-
 ## Pruebas E2E (Cypress)
 
-`npm run e2e` → **5 specs · 8 tests · 8 passing**, contra el servidor de desarrollo con MSW activo.
+`npm run e2e` ejecuta los specs contra el servidor de desarrollo con MSW activo:
+
+```text
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  01-navegacion.cy.js                      00:03        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  02-detalle-datos.cy.js                   00:04        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-manejo-errores.cy.js                  00:03        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  04-filtro-categoria.cy.js                00:04        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  05-mi-plan.cy.js                         00:03        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:19        8        8        -        -        -  
+```
 
 | Spec | Tests | Qué valida |
 |---|---|---|
@@ -206,25 +271,20 @@ Excluidos de la cobertura: `main.jsx` (arranque), `mocks/browser.js` (Service Wo
 | `04-filtro-categoria.cy.js` | 2 | Filtro Cardio (2 tarjetas, chip activo) y vuelta a «Todas»; detalle desde una tarjeta filtrada |
 | `05-mi-plan.cy.js` | 1 | Agrega 2 entrenamientos, ve «2 entrenamientos · 45 min en total» y quita uno |
 
-Configuración (`cypress.config.js`): `baseUrl` `http://127.0.0.1:5174`, `defaultCommandTimeout: 6000` (por la latencia simulada), selectores con `@testing-library/cypress`. **Sin `cy.wait(<número>)`**: todo espera con aserciones que reintentan solas.
-
-`scripts/e2e.mjs` levanta Vite, espera a que responda, corre Cypress, apaga el servidor y devuelve el código de salida real de Cypress.
-
----
+Configuración (`cypress.config.js`): `baseUrl` `http://127.0.0.1:5174`, `defaultCommandTimeout: 6000` (por la latencia simulada) y selectores con `@testing-library/cypress`. **Sin `cy.wait(<número>)`**: todo espera con aserciones que reintentan solas. `scripts/e2e.mjs` levanta Vite, espera a que responda, corre Cypress, apaga el servidor y devuelve el código de salida real de Cypress.
 
 ## Calidad de código (ESLint)
 
 `npm run lint` → **sin errores ni advertencias**. Reglas: `eslint:recommended`, `react` (+ `jsx-runtime`), `react-hooks` (incluye `set-state-in-effect`), `jest/recommended`, `eqeqeq` y `no-console`.
 
----
-
 ## Lecciones de entorno (y cómo se resolvieron)
 
-1. **`import.meta` no existe bajo Jest**: la base de la app se expone como constante global `__BASE_URL__` (Vite `define` y Jest `globals`) y se lee solo en `lib/entorno.js`.
-2. **`fetch` con URL relativa falla en Node/jsdom**: `urlAbsoluta()` antepone `window.location.origin`.
-3. **jsdom no trae `fetch` ni `Response`**: `jest.env.cjs` los toma de Node; también `AbortController`/`AbortSignal`, para evitar el choque jsdom vs undici.
-4. **MSW 2 trae dependencias solo ESM** (`rettime`, `@open-draft/*`, `@mswjs/*`…): `transformIgnorePatterns` las deja pasar por Babel y `transform` incluye `.mjs`; `customExportConditions: [""]` hace que MSW resuelva su build de Node.
-5. **GraphQL responde 200 con `errors`**: la rama de error se lee del objeto `error` de Apollo, no del status HTTP.
-6. **Caché de Apollo entre tests**: cada `renderConProviders` crea un cliente nuevo.
-7. **ESLint ↔ plugins**: `eslint-plugin-cypress` exige ESLint ≥ 10 y el resto del ecosistema usa 9; se fijó ESLint 9 y los globals de Cypress se declaran a mano en `eslint.config.js`.
-8. **Regla `react-hooks/set-state-in-effect`**: `useEntrenamientos` deriva `loading` en lugar de llamar a `setState` de forma síncrona dentro del efecto.
+1. **`import.meta` no existe bajo Jest:** la base de la app se expone como constante global `__BASE_URL__` (Vite `define` y Jest `globals`) y se lee solo en `lib/entorno.js`.
+2. **`fetch` con URL relativa falla en Node/jsdom:** `urlAbsoluta()` antepone `window.location.origin`.
+3. **jsdom no trae `fetch` ni `Response`:** `jest.env.cjs` los toma de Node, y también `AbortController`/`AbortSignal` para evitar el choque jsdom vs undici.
+4. **MSW 2 trae dependencias solo ESM** (`rettime`, `@open-draft/*`, `@mswjs/*`…): `transformIgnorePatterns` las deja pasar por Babel, `transform` incluye `.mjs` y `customExportConditions: [""]` hace que MSW resuelva su build de Node.
+5. **GraphQL responde 200 con `errors`:** la rama de error se lee del objeto `error` de Apollo, no del status HTTP.
+6. **Caché de Apollo entre tests:** cada `renderConProviders` crea un cliente nuevo.
+7. **ESLint ↔ plugins:** `eslint-plugin-cypress` exige ESLint ≥ 10 y el resto del ecosistema usa 9; se fijó ESLint 9 y los globals de Cypress se declaran a mano.
+8. **Regla `react-hooks/set-state-in-effect`:** `useEntrenamientos` deriva `loading` en vez de llamar a `setState` de forma síncrona dentro del efecto.
+9. **Emojis sin fuente:** los pantallazos mostraban cuadrados vacíos donde no hay fuente de emoji; se reemplazaron por íconos SVG propios que se ven igual en cualquier sistema.

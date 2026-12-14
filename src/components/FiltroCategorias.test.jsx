@@ -1,3 +1,4 @@
+// Unitaria: chips de filtro (aria-pressed) e interacción con userEvent.
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import FiltroCategorias from "./FiltroCategorias";

@@ -1,3 +1,4 @@
+// Página de lista (REST): carga, filtro por categoría, enlaces, error 500, reintento y caída de red.
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
